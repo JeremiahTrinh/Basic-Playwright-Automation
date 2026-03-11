@@ -25,7 +25,7 @@ public class LoginPage {
 	}
 
 	private Locator errorMessage() {
-		return page.getByTestId("flash");
+		return page.locator("#flash");
 	}
 
 	public LoginPage(Page page, String baseUrl) {

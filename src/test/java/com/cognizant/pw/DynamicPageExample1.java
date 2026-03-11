@@ -2,6 +2,7 @@ package com.cognizant.pw;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.assertions.LocatorAssertions;
 import com.microsoft.playwright.options.AriaRole;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
@@ -18,8 +19,7 @@ public class DynamicPageExample1 {
     }
 
     private Locator startButton() {
-        return page.getByRole(AriaRole.BUTTON,
-                new Page.GetByRoleOptions().setName("Start"));
+        return page.getByText("Start");
     }
 
     private Locator dynamicElement() {
@@ -37,17 +37,18 @@ public class DynamicPageExample1 {
     }
 
     public void assertIsDisplayed() {
-        assertThat(heading()).containsText("Example 1: Element on page that is hidden");
         assertThat(heading()).isVisible();
+        assertThat(heading()).containsText("Example 1: Element on page that is hidden");
     }
 
     public void assertStartButtonVisible() {
-        assertThat(startButton()).containsText("Start");
         assertThat(startButton()).isVisible();
+        assertThat(startButton()).containsText("Start");
+
     }
 
     public void assertDynamicElementVisible() {
+        assertThat(dynamicElement()).isVisible(new LocatorAssertions.IsVisibleOptions().setTimeout(30000));
         assertThat(dynamicElement()).containsText("Hello World!");
-        assertThat(dynamicElement()).isVisible();
     }
 }

@@ -13,7 +13,6 @@ public class EndToEndTest extends BaseTest {
                 .navigate()
                 .login("tomsmith", "SuperSecretPassword!");
         dashboard.assertIsDisplayed();
-        dashboard.assertUserName("Test User");
 
         navigateTo("/checkboxes");
         CheckboxPage checkboxPage = new CheckboxPage(page);

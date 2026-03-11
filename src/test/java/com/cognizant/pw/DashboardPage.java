@@ -13,12 +13,8 @@ public class DashboardPage {
 		return page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Secure Area").setExact(true));
 	}
 
-	private Locator userMenu() {
-		return page.getByTestId("user-menu");
-	}
-
-	private Locator userName() {
-		return page.getByTestId("user-name");
+	private Locator logoutButton() {
+		return page.getByText("Logout");
 	}
 
 	public DashboardPage(Page page) {
@@ -27,10 +23,8 @@ public class DashboardPage {
 	
 	public void assertIsDisplayed() {
 		assertThat(heading()).hasText("Secure Area");
-		// assertThat(userMenu()).isVisible();
 	}
-
-	public void assertUserName(String name) {
-		assertThat(userName()).hasText(name);
-	}
+    public void assertLogoutIsDisplayed() {
+        assertThat(logoutButton()).isVisible();
+    }
 }

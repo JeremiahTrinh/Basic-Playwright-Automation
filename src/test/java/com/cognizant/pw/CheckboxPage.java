@@ -4,7 +4,6 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
@@ -17,21 +16,8 @@ public class CheckboxPage {
         return page.getByRole(AriaRole.HEADING);
     }
 
-    private Locator checkbox1() {
-        return page.getByRole(AriaRole.CHECKBOX,
-                new Page.GetByRoleOptions().setName("checkbox 1"));
-    }
-
-    private Locator checkbox2() {
-        return page.getByRole(AriaRole.CHECKBOX,
-                new Page.GetByRoleOptions().setName("checkbox 2"));
-    }
-
     private List<Locator> checkboxes() {
-        ArrayList<Locator> checkboxes = new ArrayList<>();
-        checkboxes.add(checkbox1());
-        checkboxes.add(checkbox2());
-        return checkboxes;
+        return page.locator(".form#checkboxes").locator("input[type=checkbox]").all();
     }
 
     public CheckboxPage(Page page) {

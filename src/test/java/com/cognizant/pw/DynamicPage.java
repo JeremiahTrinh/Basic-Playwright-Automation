@@ -37,8 +37,8 @@ public class DynamicPage {
     }
 
     public void assertIsDisplayed() {
-        assertThat(heading()).containsText("Dynamically Loaded Page Elements");
         assertThat(heading()).isVisible();
+        assertThat(heading()).containsText("Dynamically Loaded Page Elements");
         assertThat(dynamicExample1()).isVisible();
         assertThat(dynamicExample2()).isVisible();
     }
