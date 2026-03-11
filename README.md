@@ -23,9 +23,5 @@ To run the end-to-end test, run the following Maven command within this director
 mvn clean test -Dtest=EndToEndTest
 ```
 
-The test suite also includes 
-helper page objects, feature files, and individual test scripts
-for each page used in the full end-to-end test script.
-The step definition for the login feature is also
-included to demonstrate the author's ability 
-to implement BDD-compliant feature steps.
+There was also BDD implementations (feature files, step definitions, etc.), but 
+they were erroneously deleted while attempting to push the project to GitHub, a regrettable mistake.
